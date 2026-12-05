@@ -16,4 +16,10 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const JOKE =
   "I asked my AI assistant for a joke, and it just said: 'Your search history.'";
 
+// The gate refuses anything but UTF-8 text of 1 to 280 characters on one
+// line, so fail loudly here instead of writing an entry that cannot win.
+if (JOKE.length < 1 || JOKE.length > 280 || JOKE.includes('\n')) {
+  throw new Error(`joke fails the gate: ${JOKE.length} chars`);
+}
+
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), JOKE);
